@@ -8,7 +8,7 @@ import {
 
 interface menuContentInt {
     title: string;
-    subtitle: string;
+    key: string;
     icon?: any;
 }
 
@@ -20,18 +20,18 @@ interface Props {
 export const CustomDropdownMenu = ({ triggerElement, menuContent }: Props) => {
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger className="border-transparent">
+            <DropdownMenuTrigger className="border-transparent" asChild>
                 {triggerElement}
             </DropdownMenuTrigger>
 
-            <DropdownMenuContent>
+            <DropdownMenuContent className="w-full">
                 {
                     menuContent.map((content) => (
-                        <DropdownMenuItem>
+                        <DropdownMenuItem key={content.key}>
                             {content.icon}
                             {content.title}
                             <DropdownMenuShortcut>
-                                {content.subtitle}
+                                {content.key}
                             </DropdownMenuShortcut>
                         </DropdownMenuItem>
                     ))

@@ -1,45 +1,31 @@
-'use client'
-
-import { useState, type ComponentPropsWithoutRef } from 'react'
-import { Menu, Search, ShoppingBag, UserRound, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { useState } from 'react'
+import { Menu, Search, ShoppingBag, UserRound, X, ChevronDown } from 'lucide-react'
 import { Logo } from '@/shared/Logo/Logo'
 import { CustomDropdownMenu } from './CustomDropdownMenu'
+import { IconButton } from './IconButton'
 
 const NAV_LINKS = [
-    { href: '#inicio', label: 'Inicio' },
+    { href: '/', label: 'Inicio' },
     { href: '#catalogo', label: 'Catálogo' },
     { href: '#contacto', label: 'Contacto' },
 ] as const
 
 const CURRENCY = [
-    { title: 'México', subtitle: 'MXN $' },
-    { title: 'Estados Unidos', subtitle: 'USD $' }
+    { title: 'México', key: 'MXN' },
+    { title: 'Estados Unidos', key: 'USD' }
 ]
 
-interface IconButtonProps extends ComponentPropsWithoutRef<typeof Button> {
-    label: string
+
+interface Props {
+    handleStoreBagClick: () => void;
+    handleSearchClicl: () => void;
 }
 
-function IconButton({ label, children, ...props }: IconButtonProps) {
-    return (
-        <Button
-            variant="ghost"
-            size="icon"
-            aria-label={label}
-            className="size-9 tracking-[0.02em] transition-opacity hover:opacity-60 hover:bg-transparent!"
-            {...props}
-        >
-            {children}
-        </Button>
-    )
-}
-
-export const CustomHeader = () => {
+export const CustomHeader = ({ handleStoreBagClick, handleSearchClicl }: Props) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
     return (
-        <header className="sticky top-0 z-50 border-b border-zinc-200 backdrop-blur-sm">
+        <header className="sticky top-0 z-50 border-b border-zinc-200 backdrop-blur-sm bg-white">
             <nav
                 aria-label="Navegación principal"
                 className="relative mx-auto flex h-18 max-w-360 items-center px-5 sm:px-10 lg:px-14"
@@ -54,7 +40,7 @@ export const CustomHeader = () => {
                         >
                             {isMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
                         </IconButton>
-                        <IconButton label="Buscar">
+                        <IconButton label="Buscar" onClick={handleSearchClicl}>
                             <Search className="size-5" />
                         </IconButton>
                     </div>
@@ -67,7 +53,7 @@ export const CustomHeader = () => {
                         <IconButton label="Mi cuenta">
                             <UserRound className="size-5" />
                         </IconButton>
-                        <IconButton label="Bolsa de compras">
+                        <IconButton label="Bolsa de compras" onClick={handleStoreBagClick}>
                             <ShoppingBag className="size-5" />
                         </IconButton>
                     </div>
@@ -99,17 +85,17 @@ export const CustomHeader = () => {
                             className="flex items-center gap-1 text-[13px] font-medium uppercase transition-opacity hover:opacity-60"
                             aria-label="Seleccionar divisa"
                         >
-                            MXN <span aria-hidden="true">⌄</span>
+                            MXN <ChevronDown />
                         </button>} />
 
 
-                        <IconButton label="Buscar">
+                        <IconButton label="Buscar" onClick={handleSearchClicl}>
                             <Search className="size-5" />
                         </IconButton>
                         <IconButton label="Mi cuenta">
                             <UserRound className="size-5" />
                         </IconButton>
-                        <IconButton label="Bolsa de compras">
+                        <IconButton label="Bolsa de compras" onClick={handleStoreBagClick}>
                             <ShoppingBag className="size-5" />
                         </IconButton>
                     </div>

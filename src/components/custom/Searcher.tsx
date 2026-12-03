@@ -1,5 +1,4 @@
 import { useMediaQuery } from "@/hooks/use-media-query"
-import { Button } from "@/components/ui/button"
 import {
     Dialog,
     DialogClose,
@@ -11,7 +10,6 @@ import {
     DrawerClose,
     DrawerContent,
     DrawerHeader,
-    DrawerTrigger,
 } from "@/components/ui/drawer"
 import { Search, X } from "lucide-react"
 import { Separator } from "../ui/separator"
@@ -52,10 +50,7 @@ export function Searcher({ title, isOpen, onOpenChange }: Props) {
     }
 
     return (
-        <Drawer open={isOpen} onOpenChange={onOpenChange}>
-            <DrawerTrigger >
-                <Button variant="outline">Edit Profile</Button>
-            </DrawerTrigger>
+        <Drawer open={isOpen} onOpenChange={onOpenChange} direction="bottom">
             <DrawerContent>
                 <DrawerHeader className="text-left">
                     <CustomInputGroup
