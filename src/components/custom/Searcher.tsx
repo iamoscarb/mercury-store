@@ -1,4 +1,3 @@
-import { useMediaQuery } from "@/hooks/use-media-query"
 import {
     Dialog,
     DialogClose,
@@ -15,6 +14,7 @@ import { Search, X } from "lucide-react"
 import { Separator } from "../ui/separator"
 import { SearchPage } from "@/mercuryStore/pages/SearchPage/SearchPage"
 import { CustomInputGroup } from "./CustomInputGroup"
+import { useIsDesktop } from "@/mercuryStore/hooks/useIsDesktop"
 
 interface Props {
     title: string;
@@ -23,7 +23,7 @@ interface Props {
 
 }
 export function Searcher({ title, isOpen, onOpenChange }: Props) {
-    const isDesktop = useMediaQuery("(min-width: 768px)")
+    const { isDesktop } = useIsDesktop();
 
     if (isDesktop) {
         return (
