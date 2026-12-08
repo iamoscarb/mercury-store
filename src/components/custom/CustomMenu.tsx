@@ -82,7 +82,7 @@ export const CustomMenu = ({ handleStoreBagClick, handleSearchClick }: Props) =>
 
                         <CustomDropdownMenu menuContent={CURRENCY} triggerElement={<button
                             type="button"
-                            className="flex items-center gap-1 text-[13px] font-medium uppercase transition-opacity hover:opacity-60"
+                            className="cursor-pointer flex items-center gap-1 text-[13px] font-medium uppercase transition-opacity hover:opacity-60"
                             aria-label="Seleccionar divisa"
                         >
                             MXN <ChevronDown />

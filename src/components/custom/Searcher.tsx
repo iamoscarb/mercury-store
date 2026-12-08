@@ -36,7 +36,7 @@ export function Searcher({ title, isOpen, onOpenChange }: Props) {
                             placeholder="Buscar"
                             startAddon={<Search />}
                             endAddon={
-                                <DialogClose>
+                                <DialogClose className="cursor-pointer">
                                     <X />
                                 </DialogClose>
                             }
@@ -58,7 +58,7 @@ export function Searcher({ title, isOpen, onOpenChange }: Props) {
                         placeholder="Buscar"
                         startAddon={<Search />}
                         endAddon={
-                            <DrawerClose>
+                            <DrawerClose className="cursor-pointer">
                                 <X />
                             </DrawerClose>
                         }
